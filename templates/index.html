@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BrainDesk AI</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">🧠</span><div><b>BrainDesk</b><small>YOUR SECOND BRAIN</small></div></div>
+    <button class="nav active" data-view="notes">▤ &nbsp; Notes</button>
+    <button class="nav" data-view="calendar">▦ &nbsp; Calendar</button>
+    <button class="nav" data-view="ai">✧ &nbsp; Ollama AI</button>
+    <div class="side-label">YOUR WORKSPACE</div>
+    <div class="legend"><i class="dot blue"></i> Personal</div>
+    <div class="legend"><i class="dot yellow"></i> Ideas</div>
+    <div class="legend"><i class="dot green"></i> Work</div>
+    <div class="legend"><i class="dot pink"></i> Important</div>
+    <div class="sidebar-bottom">Local-first · Your data stays on this PC</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">PERSONAL WORKSPACE</span><h1 id="page-title">Your notes</h1></div><div class="top-actions"><span class="local-pill">● LOCAL</span><button class="primary" id="new-note">＋ New note</button></div></header>
+    <section id="notes-view" class="view">
+      <div class="toolbar"><input id="search" placeholder="Search your notes…"><span id="note-count" class="muted"></span></div>
+      <div id="notes-grid" class="notes-grid"></div>
+    </section>
+    <section id="calendar-view" class="view hidden">
+      <div class="calendar-head"><button class="soft" id="prev-month">←</button><h2 id="month-label"></h2><button class="soft" id="next-month">→</button><button class="primary" id="add-event">＋ Add event</button></div>
+      <div class="calendar-week"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+      <div id="calendar-grid" class="calendar-grid"></div>
+      <div class="event-panel"><h3>Upcoming events</h3><div id="event-list"></div></div>
+    </section>
+    <section id="ai-view" class="view hidden">
+      <div class="ai-card"><div class="ai-heading"><span class="ai-orb">✧</span><div><h2>Talk to your local AI</h2><p>Powered by Ollama on your computer. Nothing is sent to a cloud AI service.</p></div></div>
+      <label>Ollama model</label><input id="ai-model" value="llama3.2" placeholder="e.g. llama3.2, qwen2.5">
+      <div id="chat-output" class="chat-output"><p class="muted">Ask for a summary, brainstorm ideas, or help organizing your notes.</p></div>
+      <textarea id="ai-prompt" placeholder="What would you like to think through?"></textarea><button class="primary" id="ask-ai">Send to Ollama →</button></div>
+    </section>
+  </main>
+</div>
+<dialog id="note-dialog"><form method="dialog" id="note-form"><div class="dialog-head"><h2 id="note-dialog-title">New note</h2><button class="x" value="cancel">×</button></div>
+  <input type="hidden" id="note-id"><label>Title</label><input id="note-title" placeholder="Give this note a title…" required>
+  <label>Content</label><textarea id="note-body" class="note-body" placeholder="Start writing…"></textarea>
+  <label>Colour</label><div class="color-picker"><label><input type="radio" name="note-color" value="blue" checked><i class="swatch blue-bg"></i> Personal</label><label><input type="radio" name="note-color" value="yellow"><i class="swatch yellow-bg"></i> Ideas</label><label><input type="radio" name="note-color" value="green"><i class="swatch green-bg"></i> Work</label><label><input type="radio" name="note-color" value="pink"><i class="swatch pink-bg"></i> Important</label></div>
+  <label>Pictures / videos / files</label><input type="file" id="file-input" multiple accept="image/*,video/*,.pdf,.doc,.docx,.txt">
+  <div id="existing-files" class="file-list"></div><div class="dialog-actions"><button type="button" class="danger" id="delete-note">Delete</button><span></span><button class="soft" value="cancel">Cancel</button><button class="primary" id="save-note" value="default">Save note</button></div>
+</form></dialog>
+<dialog id="event-dialog"><form method="dialog" id="event-form"><div class="dialog-head"><h2>Calendar event</h2><button class="x" value="cancel">×</button></div>
+<label>Title</label><input id="event-title" required placeholder="What is happening?"><label>Date</label><input id="event-date" type="date" required><label>Details</label><textarea id="event-details" placeholder="Optional details"></textarea><div class="dialog-actions"><span></span><button class="soft" value="cancel">Cancel</button><button class="primary" id="save-event" value="default">Save event</button></div>
+</form></dialog>
+<script src="/static/app.js"></script>
+</body></html>
